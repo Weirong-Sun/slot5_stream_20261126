@@ -1,0 +1,27 @@
+{
+  "n_sentences": 7093,
+  "k": 16,
+  "slots": [
+    "degree",
+    "direction",
+    "frame",
+    "number",
+    "place",
+    "time",
+    "verb",
+    "weather"
+  ],
+  "n_diff_hist": {
+    "0": 1767,
+    "1": 12201,
+    "2": 141857,
+    "3": 801520,
+    "4": 3114475,
+    "5": 6954148,
+    "6": 8345164,
+    "7": 4818271,
+    "8": 962375
+  },
+  "mean_knn_dist": 0.5209097266197205,
+  "out": "/data2/wsun/slot5_stream_20261126/out/slot_knn/sentence_slot_knn.npz"
+}

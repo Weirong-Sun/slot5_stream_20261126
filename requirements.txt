@@ -1,0 +1,5 @@
+numpy>=1.23
+torch>=2.0
+matplotlib>=3.7
+networkx>=3.0
+scikit-learn>=1.2

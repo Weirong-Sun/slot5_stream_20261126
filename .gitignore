@@ -1,0 +1,24 @@
+# 训练时生成的帧特征缓存。约 300MB、七千多个小文件，跑训练会重新生成。
+out/triplet_frame_pack_cache/
+
+# 训练得到的模型（最新权重和最好权重）。每个大约 10–15MB，继续训练还会变大。
+out/*.pt
+
+# 关键点视频。真正的数据在机器上的视频目录里，不要放进这个仓库再上传。
+# videos/README.txt 仍会上传，用来说明这个文件夹不是数据。
+videos/*
+!videos/README.txt
+
+# Python 运行时生成的缓存，没有用，也不该上传。
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# 本机环境变量。env.example 是模板，可以上传。
+.env
+
+# 日志和编辑器临时文件。
+*.log
+.DS_Store
+.ipynb_checkpoints/

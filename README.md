@@ -1,0 +1,115 @@
+# Slot-KNN → 5-way Frame+Stream 训练包
+
+给同事在算力更好的机器上跑通：**gloss 句槽 KNN → Louvain 社区 → KP 帧编码（解冻 pool）+ 5 路对比学习**。
+
+## 你需要准备的
+
+1. **KP 视频目录**（环境变量 `PHOENIX_VIDEO_DIR`）  
+   每个句子一个 `{name}.npz`，至少含：
+   - `kp`：`float32 [T, 51, 2]`（或与现工程一致的关键点）
+   - `w`：`float32 [T, 51]` 置信度  
+   `name` 必须与 gloss CSV 里的 `name` 对齐。
+
+2. **Gloss CSV**（默认用包内 `data/PHOENIX-2014-T.train.csv`）  
+   `|` 分隔，需有 `name`、`orth` 列。可用 `PHOENIX_CSV` 覆盖路径。
+
+3. **预训练帧编码器**（已打进 `ckpts/`）  
+   - `moe_euclid_rank_neighbor_top2.pt`（bottom MoE，训练时冻结）  
+   - `frame_token_pool.pt`（pool 头，训练时解冻）
+
+## 环境
+
+```bash
+pip install -r requirements.txt
+# 建议 CUDA 版 PyTorch，按机器自行安装
+```
+
+## 一键流程
+
+Windows PowerShell：
+
+```powershell
+cd slot5_stream_train
+$env:PHOENIX_VIDEO_DIR = "D:\path\to\kp_npz_dir"
+# 可选：$env:PHOENIX_CSV = "D:\path\to\PHOENIX-2014-T.train.csv"
+# 可选：$env:SLOT5_OUT = "D:\path\to\out"
+python run_pipeline.py --epochs 60
+```
+
+Linux：
+
+```bash
+cd slot5_stream_train
+export PHOENIX_VIDEO_DIR=/path/to/kp_npz_dir
+python run_pipeline.py --epochs 60
+```
+
+指定 GPU（只影响第 3 步训练；第 1 步 KNN 和第 2 步 Louvain 仍在 CPU）：
+
+```bash
+# 只用 0 号卡
+python run_pipeline.py --only train --epochs 60 --gpus 0
+
+# 用 0、1、2、3 四张卡。一组视频仍在同一张卡上，不同的组分到不同的卡。
+python run_pipeline.py --only train --epochs 60 --gpus 0,1,2,3
+
+# 也可以只跑训练脚本
+python step3_train_5way.py --epochs 60 --gpus 0,1,2,3
+```
+
+多卡时每张卡都会把帧缓存读进内存。`--gpus` 里写的是机器上的卡号。代码里搜 `[改动]` 可以看到本次为多卡和 GPU 打分改过的位置。
+
+分步：
+
+```bash
+python run_pipeline.py --only knn
+python run_pipeline.py --only comm
+python run_pipeline.py --only train --epochs 60
+```
+
+## 追加训练
+
+每 epoch 会写：
+
+- `out/triplet_frame_stream_slot_knn_last.pt`（最新，含 opt/hist/split）
+- `out/triplet_frame_stream_slot_knn.pt`（best）
+
+```bash
+python run_pipeline.py --only train --resume --epochs 30
+```
+
+## 流水线说明
+
+| 步骤 | 脚本 | 作用 |
+|------|------|------|
+| 1 | `step1_build_slot_knn.py` | gloss 填槽 → 句间 Jaccard 距 → sentence KNN |
+| 2 | `step2_build_communities.py` | 互惠图 Louvain L1/L2 社区 |
+| 3 | `step3_train_5way.py` | KP→FrameTokenPool（解冻头）→流编码；每次 **1锚+1正+3负**；可 resume |
+
+训练日志里的 `gap` / `R@8` / `comm f/s` 含义与主工程一致。
+
+## 输出目录（默认 `out/`）
+
+- `slot_knn/sentence_slot_knn.npz`
+- `slot_knn/sentence_slot_communities_l2.npz`
+- `triplet_frame_pack_cache/`（帧特征缓存，可复用）
+- `triplet_frame_stream_slot_knn*.pt` / `.png` / `_summary.json`
+
+## 注意
+
+- 首次会按视频缓存帧 pack，耗时与磁盘占用都较大，之后可命中缓存。  
+- Step1 句对距离是 O(N²)，句数 ~7k 时可能要一段时间。  
+- 本包**不重训** bottom MoE；只解冻 `FrameTokenPool` 头 + 流 Transformer。  
+- 勿把 `videos/` 空目录当真数据；请指向同事自己的 KP 目录。
+
+## 上传到 Git
+
+`.gitignore` 已经排除下面这些不该上传的大文件：
+
+| 路径 | 大约多大 | 为什么不传 |
+|------|----------|------------|
+| `out/triplet_frame_pack_cache/` | 约 300MB，七千多个文件 | 训练时会重新生成 |
+| `out/*.pt` | 每个约 10–15MB | 训练得到的权重，继续训练还会变大 |
+| `videos/` 里的 `.npz` | 真正的视频数据会到数 GB | 数据放在本机目录，用 `PHOENIX_VIDEO_DIR` 指向它 |
+
+代码、`data/PHOENIX-2014-T.train.csv`（约 1.7MB）、以及 `ckpts/` 里两个预训练权重（各约 3MB）可以上传。同事拿到仓库后需要这两个预训练文件才能开训。
