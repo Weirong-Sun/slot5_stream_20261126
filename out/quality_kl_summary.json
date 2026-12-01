@@ -1,0 +1,198 @@
+{
+  "base_checkpoint": "/data2/wsun/slot5_stream_20261126/out/triplet_frame_stream_slot_knn_last.pt",
+  "base_epoch": 200,
+  "n": 7093,
+  "n_circles": 402,
+  "tau": 0.060783520340919495,
+  "radius_min": 0.06941024214029312,
+  "radius_max": 0.864034116268158,
+  "edge_quality_corr": -0.6713796227966397,
+  "mean_quality_near_center": 86.30588054656982,
+  "mean_quality_outside": 9.501069039106369,
+  "hard_label_in_top3": 0.7303482587064677,
+  "embedding_cosine": 0.9682143330574036,
+  "before": {
+    "R@8": 0.9476949104751163,
+    "comm15": 0.4541607898448519,
+    "kl": 0.5689642429351807,
+    "top1_acc": 0.37794119119644165,
+    "top3_hit": 0.5426470637321472,
+    "mass_on_teacher3": 0.605230987071991
+  },
+  "after": {
+    "R@8": 0.9330325673198928,
+    "comm15": 0.4308885754583921,
+    "kl": 0.6823832392692566,
+    "top1_acc": 0.3808823525905609,
+    "top3_hit": 0.541911780834198,
+    "mass_on_teacher3": 0.5960099697113037
+  },
+  "hist": [
+    {
+      "ep": 1,
+      "train_kl": 0.508313934887405,
+      "hold_kl": 0.601529061794281,
+      "top1_acc": 0.37867647409439087,
+      "top3_hit": 0.5470588207244873,
+      "mass_on_teacher3": 0.60630202293396,
+      "R@8": 0.9468490060623149,
+      "comm15": 0.43723554301833567
+    },
+    {
+      "ep": 2,
+      "train_kl": 0.450514226624396,
+      "hold_kl": 0.6116690635681152,
+      "top1_acc": 0.38308823108673096,
+      "top3_hit": 0.5492647290229797,
+      "mass_on_teacher3": 0.6063072681427002,
+      "R@8": 0.9451571972367122,
+      "comm15": 0.4393511988716502
+    },
+    {
+      "ep": 3,
+      "train_kl": 0.4126983746490647,
+      "hold_kl": 0.6297639012336731,
+      "top1_acc": 0.38308823108673096,
+      "top3_hit": 0.5463235378265381,
+      "mass_on_teacher3": 0.603323221206665,
+      "R@8": 0.9413506273791061,
+      "comm15": 0.43723554301833567
+    },
+    {
+      "ep": 4,
+      "train_kl": 0.39545395152758706,
+      "hold_kl": 0.640545666217804,
+      "top1_acc": 0.38823530077934265,
+      "top3_hit": 0.5389705896377563,
+      "mass_on_teacher3": 0.6020181179046631,
+      "R@8": 0.9414916114479064,
+      "comm15": 0.4308885754583921
+    },
+    {
+      "ep": 5,
+      "train_kl": 0.3714653001686113,
+      "hold_kl": 0.6535288691520691,
+      "top1_acc": 0.3852941393852234,
+      "top3_hit": 0.5404412150382996,
+      "mass_on_teacher3": 0.6010525226593018,
+      "R@8": 0.9388129141407021,
+      "comm15": 0.42524682651622003
+    },
+    {
+      "ep": 6,
+      "train_kl": 0.3592501198295998,
+      "hold_kl": 0.6659790873527527,
+      "top1_acc": 0.38750001788139343,
+      "top3_hit": 0.5352941155433655,
+      "mass_on_teacher3": 0.6004053354263306,
+      "R@8": 0.9366981531086988,
+      "comm15": 0.4245416078984485
+    },
+    {
+      "ep": 7,
+      "train_kl": 0.34707528154934403,
+      "hold_kl": 0.6734490394592285,
+      "top1_acc": 0.3816176652908325,
+      "top3_hit": 0.5455882549285889,
+      "mass_on_teacher3": 0.5986810326576233,
+      "R@8": 0.9326096151134922,
+      "comm15": 0.4146685472496474
+    },
+    {
+      "ep": 8,
+      "train_kl": 0.33577513668389447,
+      "hold_kl": 0.6823832392692566,
+      "top1_acc": 0.3808823525905609,
+      "top3_hit": 0.541911780834198,
+      "mass_on_teacher3": 0.5960099697113037,
+      "R@8": 0.9330325673198928,
+      "comm15": 0.4308885754583921
+    }
+  ],
+  "spotlight": [
+    {
+      "before": {
+        "name": "01April_2010_Thursday_heute-6695",
+        "gloss": "WINTER GESTERN NORD SCHOTTLAND REGION",
+        "hard_community": 35,
+        "edge": null,
+        "router": [
+          {
+            "community": 59,
+            "quality": 14.6
+          },
+          {
+            "community": 292,
+            "quality": 14.3
+          },
+          {
+            "community": 335,
+            "quality": 11.7
+          }
+        ]
+      },
+      "after": {
+        "name": "01April_2010_Thursday_heute-6695",
+        "gloss": "WINTER GESTERN NORD SCHOTTLAND REGION",
+        "hard_community": 35,
+        "edge": null,
+        "router": [
+          {
+            "community": 292,
+            "quality": 23.4
+          },
+          {
+            "community": 59,
+            "quality": 13.0
+          },
+          {
+            "community": 335,
+            "quality": 9.0
+          }
+        ]
+      }
+    },
+    {
+      "before": {
+        "name": "01April_2010_Thursday_heute-6696",
+        "gloss": "UEBERSCHWEMMUNG AMERIKA IX",
+        "hard_community": 339,
+        "edge": 0.685,
+        "router": [
+          {
+            "community": 64,
+            "quality": 58.2
+          },
+          {
+            "community": 341,
+            "quality": 19.5
+          },
+          {
+            "community": 339,
+            "quality": 7.7
+          }
+        ]
+      },
+      "after": {
+        "name": "01April_2010_Thursday_heute-6696",
+        "gloss": "UEBERSCHWEMMUNG AMERIKA IX",
+        "hard_community": 339,
+        "edge": 0.685,
+        "router": [
+          {
+            "community": 64,
+            "quality": 70.6
+          },
+          {
+            "community": 341,
+            "quality": 14.4
+          },
+          {
+            "community": 339,
+            "quality": 4.0
+          }
+        ]
+      }
+    }
+  ]
+}

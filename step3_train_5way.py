@@ -26,6 +26,7 @@ import torch.nn.functional as F
 from torch.nn.parallel import DistributedDataParallel as DDP
 from torch.utils.data import DataLoader, Dataset, DistributedSampler
 
+from community_quality import load_raw_l2, snapshot_teacher
 from eval_frame_token_pool_full_knn import list_videos
 from model_frame_token_pool import FrameTokenPool
 from model_moe_seq_neighbor import GRID, N_EXPERT, SeqNeighborMoE, TOP_K
@@ -69,6 +70,11 @@ W_FRAME = 0.5
 W_STREAM = 1.0
 W_DIST = 0.25
 W_NCE = 0.35  # in-batch InfoNCE on stream (a↔p as positives)
+# [改动] 社区质量软标签的 KL 权重。和上面的对比损失加在同一次反传里。
+# 0.35 和 InfoNCE 同一量级：质量会参与更新，但不会盖过近邻要拉开的要求。
+W_KL = 0.35
+# [改动] 每个训练步从这一步已经编码出来的流向量里取 50 条，做质量 KL。
+KL_STREAMS = 50
 
 
 class StreamEncoder(nn.Module):
@@ -543,6 +549,8 @@ def save_bundle(path, model, opt, ep, hist, best, split, meta):
                 "batch": BATCH,
                 "combos_per": COMBOS_PER,
                 "w_nce": W_NCE,
+                "w_kl": W_KL,
+                "kl_streams": KL_STREAMS,
             },
         },
         path,
@@ -590,6 +598,12 @@ def main():
         default="",
         help="用哪些 GPU，例如 0 或 0,1,2,3。多于一张时会自动用 torchrun。",
     )
+    # [改动] 默认打开。社区质量软标签和对比损失在同一次训练里更新。
+    ap.add_argument(
+        "--no-quality-kl",
+        action="store_true",
+        help="关掉社区质量软标签。默认和对比损失一起训练。",
+    )
     args = ap.parse_args()
 
     # [改动] 多卡时本进程会被换成 torchrun，下面的训练在子进程里继续。
@@ -614,6 +628,13 @@ def main():
         f"candidates={len(names)} device={device} world={world} "
         f"gpus={args.gpus or DEVICE}"
     )
+    if len(names) == 0:
+        from pkg_paths import VIDEO_DIR
+
+        raise SystemExit(
+            f"没有找到任何关键点视频，训练无法开始。当前视频目录是 {VIDEO_DIR}。"
+            "请先设置 PHOENIX_VIDEO_DIR 指向真正的 npz 目录，再运行。"
+        )
 
     # [改动] 只有 0 号进程补缓存。写完后其他卡再读，避免四个进程同时写同一个 npz。
     say("cache frame packs…")
@@ -706,6 +727,22 @@ def main():
         f"comm-kNN_s={base_comm_s:.3f}  next_ep={start_ep}..{end_ep}"
     )
 
+    # [改动] 用开训前的流向量画第一轮的社区圆，得到软标签。
+    # 圆心不参与反传。每个 epoch 结束会用新的流向量重画，所以质量跟着模型变。
+    use_quality = not args.no_quality_kl
+    router, teacher = None, None
+    raw_y = None
+    if use_quality:
+        raw_y = load_raw_l2(names)
+        router, teacher, qinfo = snapshot_teacher(
+            zs0, raw_y, train_idx, device, keep_global, knn_idx, knn_dist
+        )
+        say(
+            f"质量软标签已接上训练  社区圆={qinfo['n_circles']}  "
+            f"tau={qinfo['tau']:.4f}  样本距离tau_d={qinfo['tau_d']:.4f}  "
+            f"λ={qinfo['lambda']:.3f}  每步{KL_STREAMS}条流  KL权重={W_KL}"
+        )
+
     ds = FiveDS(train_idx, tables, N, SEED, COMBOS_PER)
     n_samples = len(ds)
     # [改动] 多卡时按进程切开训练样本，每个进程只拿自己的那一份组。
@@ -720,7 +757,13 @@ def main():
     )
 
     meta = {
-        "method": "5-way multi-neg margin + soft dist + in-batch NCE; unfreeze pool head",
+        "method": (
+            "5-way multi-neg + NCE + community-quality KL"
+            if use_quality
+            else "5-way multi-neg margin + soft dist + in-batch NCE; unfreeze pool head"
+        ),
+        "quality_kl": use_quality,
+        "w_kl": W_KL if use_quality else 0.0,
         "n_streams": N,
         "n_neg": N_NEG,
         "margin": MARGIN,
@@ -755,7 +798,7 @@ def main():
             )
         model.train()
         raw.pool.bottom.eval()
-        losses, gaps, nce_l = [], [], []
+        losses, gaps, nce_l, kl_l = [], [], [], []
         for a_i, p_i, n_i, dap, dan in loader:
             # n_i [B, N_NEG]
             B = a_i.size(0)
@@ -775,6 +818,19 @@ def main():
             ld = soft_dist_multi(zs_a, zs_p, zs_n, dap, dan)
             ln = infonce_ap(zs_a, zs_p, TEMP)
             loss = W_FRAME * lf + W_STREAM * ls + W_DIST * ld + W_NCE * ln
+            lk = None
+            if teacher is not None:
+                # [改动] 从本步刚刚编码出的流向量里取 50 条。
+                # 这 50 条和对比损失共用同一次 loss.backward，流编码器被两件事一起拉动：
+                # 近邻要分开，同时这 50 条在 3 个社区上的质量要靠近当前软标签。
+                n_kl = min(KL_STREAMS, zs.size(0))
+                kl_idx = torch.as_tensor(ids[:n_kl], device=device, dtype=torch.long)
+                # 下标用来加上这 50 句固定的词槽距离票。社区项仍从当前流向量算出。
+                log_p = router.logits(zs[:n_kl], kl_idx).log_softmax(dim=-1)
+                lk = F.kl_div(log_p, teacher[kl_idx], reduction="batchmean")
+                if not torch.isfinite(lk):
+                    raise RuntimeError(f"ep{ep} 的社区质量 KL 不是有限数，已停止")
+                loss = loss + W_KL * lk
 
             loss.backward()
             nn.utils.clip_grad_norm_(
@@ -784,10 +840,26 @@ def main():
             losses.append(float(loss.detach()))
             gaps.append(float(gap))
             nce_l.append(float(ln.detach()))
+            kl_l.append(float(lk.detach()) if lk is not None else 0.0)
 
         zf, zs = encode_all_streams(model, packs, device, rank, world)
         rec_f = eval_knn_recall(zf, knn_idx, keep_global, k=8, device=device)
         rec_s = eval_knn_recall(zs, knn_idx, keep_global, k=8, device=device)
+        rec3_s = eval_knn_recall(zs, knn_idx, keep_global, k=3, device=device)
+        hold_kl = 0.0
+        if teacher is not None:
+            # 留出集没参与抽训练组。用本轮的软标签看这些句子还跟不跟得上。
+            with torch.no_grad():
+                z_end = torch.as_tensor(zs, device=device)
+                hidx = torch.as_tensor(hold_idx, device=device, dtype=torch.long)
+                log_p = router.logits(z_end[hidx], hidx).log_softmax(dim=-1)
+                hold_kl = float(
+                    F.kl_div(log_p, teacher[hidx], reduction="batchmean")
+                )
+            # [改动] 用这一轮更新后的流向量重画圆。样本项仍用原来的词槽距离。
+            router, teacher, qinfo = snapshot_teacher(
+                zs, raw_y, train_idx, device, keep_global, knn_idx, knn_dist
+            )
         comm_f = knn_comm_acc(zf, y1, train_idx, hold_idx, k=15, device=device)
         comm_s = knn_comm_acc(zs, y1, train_idx, hold_idx, k=15, device=device)
         # [改动] loss / gap / nce 先在各卡之间加总再平均，四张卡的日志才一致。
@@ -796,15 +868,19 @@ def main():
             "loss": reduce_mean(losses, device, world),
             "gap": reduce_mean(gaps, device, world),
             "nce": reduce_mean(nce_l, device, world),
+            "kl": reduce_mean(kl_l, device, world),
+            "hold_kl": hold_kl,
             "slotR_frame": rec_f,
             "slotR_stream": rec_s,
+            "slotR3_stream": rec3_s,
             "comm_frame": comm_f,
             "comm_stream": comm_s,
         }
         hist.append(row)
         say(
             f"ep{ep:03d} loss={row['loss']:.4f} gap={row['gap']:.3f} nce={row['nce']:.3f}  "
-            f"R@8 f/s={rec_f:.3f}/{rec_s:.3f}  comm f/s={comm_f:.3f}/{comm_s:.3f}"
+            f"kl={row['kl']:.3f} holdKL={hold_kl:.3f}  "
+            f"R@3/8 s={rec3_s:.3f}/{rec_s:.3f}  comm f/s={comm_f:.3f}/{comm_s:.3f}"
         )
         score = rec_s + 0.5 * rec_f + 0.5 * (comm_s + comm_f) + 0.15 * row["gap"]
         if score > best.get("score", -1.0):
@@ -878,7 +954,7 @@ def main():
             hist,
             base_rec_s,
             base_comm_s,
-            "5-way multi-neg + NCE · unfrozen frame pool (resumable)",
+            "5-way + community quality KL" if use_quality else "5-way multi-neg + NCE",
         )
         print(
             json.dumps(

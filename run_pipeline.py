@@ -1,12 +1,16 @@
 """End-to-end: gloss KNN → communities → 5-way frame+stream train.
 
+第 3 步训练时会同时加上社区质量软标签的 KL。
+对比损失和 KL 在同一次反传里更新流编码器，每个 epoch 再用新的流向量重画社区圆。
+不想要质量损失时，给 step3 加 --no-quality-kl。
+
 Usage (on colleague machine):
   set PHOENIX_VIDEO_DIR=D:\\path\\to\\kp_npz_dir
   set PHOENIX_CSV=D:\\path\\to\\PHOENIX-2014-T.train.csv   # optional if using data/
   cd slot5_stream_train
   python run_pipeline.py --epochs 60
   python run_pipeline.py --only train --resume --epochs 30
-  python run_pipeline.py --only train --epochs 60 --gpus 0,1,2,3
+  python run_pipeline.py --only train --epochs 500 --gpus 4,5,6,7
 """
 from __future__ import annotations
 
@@ -62,6 +66,12 @@ def main():
     if args.only in ("all", "comm"):
         run([str(here / "step2_build_communities.py")])
     if args.only in ("all", "train"):
+        # 社区质量软标签在 step3 内部和对比损失一起训练，这里不用再单独跑第 4 步。
+        print(
+            "train 包含社区质量软标签 KL：每个 epoch 重画社区圆，"
+            "每个训练步取 50 条流，和对比损失一起更新。",
+            flush=True,
+        )
         cmd = [str(here / "step3_train_5way.py"), "--epochs", str(args.epochs)]
         if args.resume:
             cmd.append("--resume")

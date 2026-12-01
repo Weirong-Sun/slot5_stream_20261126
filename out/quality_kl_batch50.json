@@ -1,0 +1,2007 @@
+{
+  "note": "留出集的前 50 句。quality 是路由器 softmax 概率×100，三句质量加起来通常小于 100，剩下的落在其它社区。",
+  "before": [
+    {
+      "name": "20November_2009_Friday_tagesschau-6571",
+      "gloss": "MORGEN ZEHN ZWISCHEN SIEBZEHN SUED MAXIMAL ACHTZEHN GRAD",
+      "hard_community": 297,
+      "edge": 0.797,
+      "router": [
+        {
+          "community": 300,
+          "quality": 48.3
+        },
+        {
+          "community": 297,
+          "quality": 23.6
+        },
+        {
+          "community": 293,
+          "quality": 7.7
+        }
+      ]
+    },
+    {
+      "name": "03November_2009_Tuesday_tagesschau-8141",
+      "gloss": "KUESTE ALPEN STURM WIND SONST WIND FRISCH WEHEN WENN REGEN KOENNEN STURM WEHEN",
+      "hard_community": 387,
+      "edge": 0.88,
+      "router": [
+        {
+          "community": 389,
+          "quality": 16.9
+        },
+        {
+          "community": 10,
+          "quality": 11.7
+        },
+        {
+          "community": 231,
+          "quality": 9.9
+        }
+      ]
+    },
+    {
+      "name": "04July_2011_Monday_heute-6443",
+      "gloss": "JETZT SCHON VORAUS SEHEN KOENNEN MOEGLICH",
+      "hard_community": 3,
+      "edge": 0.852,
+      "router": [
+        {
+          "community": 25,
+          "quality": 11.4
+        },
+        {
+          "community": 373,
+          "quality": 9.2
+        },
+        {
+          "community": 21,
+          "quality": 6.8
+        }
+      ]
+    },
+    {
+      "name": "28January_2013_Monday_heute-7992",
+      "gloss": "ABEND poss-EUCH",
+      "hard_community": 19,
+      "edge": 1.963,
+      "router": [
+        {
+          "community": 27,
+          "quality": 50.9
+        },
+        {
+          "community": 20,
+          "quality": 14.8
+        },
+        {
+          "community": 18,
+          "quality": 11.6
+        }
+      ]
+    },
+    {
+      "name": "05April_2011_Tuesday_heute-5118",
+      "gloss": "VORHER WOCHENENDE MILD OST REGION NATUR SPRIESSEN AUFBLUEHEN SEHEN ODER IX JETZT ROSE",
+      "hard_community": 349,
+      "edge": 1.887,
+      "router": [
+        {
+          "community": 359,
+          "quality": 48.9
+        },
+        {
+          "community": 278,
+          "quality": 31.9
+        },
+        {
+          "community": 360,
+          "quality": 3.4
+        }
+      ]
+    },
+    {
+      "name": "04March_2011_Friday_tagesschau-2834",
+      "gloss": "SKANDINAVIEN IX TIEF IX KOMMEN KUEHL WOLKE AUCH REGEN SCHNEE SCHNEIEN",
+      "hard_community": 313,
+      "edge": 0.802,
+      "router": [
+        {
+          "community": 313,
+          "quality": 36.7
+        },
+        {
+          "community": 168,
+          "quality": 32.2
+        },
+        {
+          "community": 321,
+          "quality": 12.4
+        }
+      ]
+    },
+    {
+      "name": "02June_2010_Wednesday_heute-6790",
+      "gloss": "MORGEN WEITER SUEDOST REGEN REGION BIS SCHWARZ WALD REGEN",
+      "hard_community": 281,
+      "edge": 0.876,
+      "router": [
+        {
+          "community": 45,
+          "quality": 27.2
+        },
+        {
+          "community": 273,
+          "quality": 6.8
+        },
+        {
+          "community": 290,
+          "quality": 6.0
+        }
+      ]
+    },
+    {
+      "name": "05December_2011_Monday_heute-7429",
+      "gloss": "DIESE NACHT NOCHEINMAL SCHNEE REGEN KOMMEN",
+      "hard_community": 317,
+      "edge": 0.619,
+      "router": [
+        {
+          "community": 317,
+          "quality": 24.6
+        },
+        {
+          "community": 320,
+          "quality": 14.4
+        },
+        {
+          "community": 371,
+          "quality": 9.3
+        }
+      ]
+    },
+    {
+      "name": "30September_2009_Wednesday_tagesschau-1780",
+      "gloss": "SONNTAG SUED REGION GUT REGION UEBERWIEGEND WOLKE",
+      "hard_community": 363,
+      "edge": 0.873,
+      "router": [
+        {
+          "community": 363,
+          "quality": 24.5
+        },
+        {
+          "community": 278,
+          "quality": 8.8
+        },
+        {
+          "community": 359,
+          "quality": 7.6
+        }
+      ]
+    },
+    {
+      "name": "10May_2010_Monday_tagesschau-6859",
+      "gloss": "TAG BERG SIEBEN LANG REGEN SUEDOST BIS ZWEI ZWANZIG GRAD",
+      "hard_community": 9,
+      "edge": 1.14,
+      "router": [
+        {
+          "community": 452,
+          "quality": 38.3
+        },
+        {
+          "community": 300,
+          "quality": 34.2
+        },
+        {
+          "community": 294,
+          "quality": 6.4
+        }
+      ]
+    },
+    {
+      "name": "25January_2011_Tuesday_tagesschau-2985",
+      "gloss": "DANN RUHIG WETTER ABER SELBE WAS TEMPERATUR SINKEN",
+      "hard_community": 375,
+      "edge": 1.426,
+      "router": [
+        {
+          "community": 299,
+          "quality": 10.1
+        },
+        {
+          "community": 305,
+          "quality": 8.4
+        },
+        {
+          "community": 309,
+          "quality": 7.8
+        }
+      ]
+    },
+    {
+      "name": "10March_2011_Thursday_heute-55",
+      "gloss": "IX SONNE DABEI VOR MITTAG BISSCHEN REGEN DANN SONNE MEISTENS WIND",
+      "hard_community": 328,
+      "edge": 1.061,
+      "router": [
+        {
+          "community": 327,
+          "quality": 15.5
+        },
+        {
+          "community": 333,
+          "quality": 9.7
+        },
+        {
+          "community": 141,
+          "quality": 9.7
+        }
+      ]
+    },
+    {
+      "name": "29May_2010_Saturday_tagesschau-8421",
+      "gloss": "MITTWOCH NORDOST REGEN SUED KOENNEN FREUNDLICH",
+      "hard_community": 7,
+      "edge": 0.448,
+      "router": [
+        {
+          "community": 7,
+          "quality": 53.3
+        },
+        {
+          "community": 390,
+          "quality": 19.2
+        },
+        {
+          "community": 393,
+          "quality": 8.4
+        }
+      ]
+    },
+    {
+      "name": "13December_2009_Sunday_tagesschau-6821",
+      "gloss": "DONNERSTAG AUCH WOLKE UNTERSCHIED BEWOELKT",
+      "hard_community": 347,
+      "edge": 1.367,
+      "router": [
+        {
+          "community": 330,
+          "quality": 20.9
+        },
+        {
+          "community": 335,
+          "quality": 8.1
+        },
+        {
+          "community": 329,
+          "quality": 5.6
+        }
+      ]
+    },
+    {
+      "name": "29August_2009_Saturday_tagesschau-5026",
+      "gloss": "SUED NACHT GRAD DREI GRAD NORD MAXIMAL DREIZEHN",
+      "hard_community": 1,
+      "edge": 1.212,
+      "router": [
+        {
+          "community": 293,
+          "quality": 30.2
+        },
+        {
+          "community": 300,
+          "quality": 16.9
+        },
+        {
+          "community": 144,
+          "quality": 13.0
+        }
+      ]
+    },
+    {
+      "name": "30October_2009_Friday_tagesschau-2281",
+      "gloss": "MANCHMAL SONNE",
+      "hard_community": 447,
+      "edge": 0.683,
+      "router": [
+        {
+          "community": 447,
+          "quality": 34.5
+        },
+        {
+          "community": 449,
+          "quality": 21.4
+        },
+        {
+          "community": 243,
+          "quality": 12.8
+        }
+      ]
+    },
+    {
+      "name": "22February_2011_Tuesday_tagesschau-8405",
+      "gloss": "IX OST REGION WEHEN IX NORD FRISCH",
+      "hard_community": 335,
+      "edge": 1.096,
+      "router": [
+        {
+          "community": 327,
+          "quality": 25.1
+        },
+        {
+          "community": 126,
+          "quality": 22.4
+        },
+        {
+          "community": 298,
+          "quality": 4.4
+        }
+      ]
+    },
+    {
+      "name": "28October_2010_Thursday_tagesschau-5930",
+      "gloss": "SAMSTAG REGION WOLKE KOMMEN REGEN BISSCHEN",
+      "hard_community": 322,
+      "edge": 0.863,
+      "router": [
+        {
+          "community": 291,
+          "quality": 34.4
+        },
+        {
+          "community": 274,
+          "quality": 11.8
+        },
+        {
+          "community": 278,
+          "quality": 8.4
+        }
+      ]
+    },
+    {
+      "name": "29April_2010_Thursday_heute-8616",
+      "gloss": "HEUTE NACHT WARM ABER AUCH NASS REGEN KOMMEN GEWITTER KOMMEN DEUTSCH LAND KOMMEN",
+      "hard_community": 315,
+      "edge": 0.594,
+      "router": [
+        {
+          "community": 311,
+          "quality": 65.8
+        },
+        {
+          "community": 315,
+          "quality": 11.2
+        },
+        {
+          "community": 323,
+          "quality": 4.3
+        }
+      ]
+    },
+    {
+      "name": "12August_2009_Wednesday_tagesschau-1802",
+      "gloss": "SUEDWEST VIEL REGEN BADEN IX SUEDOST AUCH UEBERWIEGEND GEWITTER",
+      "hard_community": 341,
+      "edge": 1.56,
+      "router": [
+        {
+          "community": 386,
+          "quality": 79.9
+        },
+        {
+          "community": 273,
+          "quality": 10.2
+        },
+        {
+          "community": 326,
+          "quality": 0.9
+        }
+      ]
+    },
+    {
+      "name": "18February_2010_Thursday_tagesschau-4527",
+      "gloss": "SCHWACH MAESSIG WEHEN WIND IX WEHEN AUCH STURM",
+      "hard_community": 432,
+      "edge": 0.783,
+      "router": [
+        {
+          "community": 432,
+          "quality": 40.6
+        },
+        {
+          "community": 433,
+          "quality": 19.0
+        },
+        {
+          "community": 436,
+          "quality": 14.2
+        }
+      ]
+    },
+    {
+      "name": "03December_2011_Saturday_tagesschau-8670",
+      "gloss": "JETZT WETTER WIE-AUSSEHEN SONNTAG VIERTE DEZEMBER",
+      "hard_community": 408,
+      "edge": 2.607,
+      "router": [
+        {
+          "community": 402,
+          "quality": 52.8
+        },
+        {
+          "community": 408,
+          "quality": 27.7
+        },
+        {
+          "community": 13,
+          "quality": 5.5
+        }
+      ]
+    },
+    {
+      "name": "07January_2010_Thursday_tagesschau-2305",
+      "gloss": "MONTAG BISSCHEN SCHNEE",
+      "hard_community": 274,
+      "edge": 0.563,
+      "router": [
+        {
+          "community": 274,
+          "quality": 64.9
+        },
+        {
+          "community": 16,
+          "quality": 4.2
+        },
+        {
+          "community": 286,
+          "quality": 4.1
+        }
+      ]
+    },
+    {
+      "name": "09December_2011_Friday_tagesschau-8437",
+      "gloss": "TIEF STURM KOMMEN JETZT KOMMEN FINNLAND",
+      "hard_community": 2,
+      "edge": 0.621,
+      "router": [
+        {
+          "community": 2,
+          "quality": 52.4
+        },
+        {
+          "community": 238,
+          "quality": 6.6
+        },
+        {
+          "community": 140,
+          "quality": 5.9
+        }
+      ]
+    },
+    {
+      "name": "14July_2011_Thursday_heute-5860",
+      "gloss": "TEIL KOENNEN REGEN KOENNEN REGION BERG REGION NUR SCHAUER",
+      "hard_community": 391,
+      "edge": 1.389,
+      "router": [
+        {
+          "community": 386,
+          "quality": 35.0
+        },
+        {
+          "community": 361,
+          "quality": 10.6
+        },
+        {
+          "community": 391,
+          "quality": 7.4
+        }
+      ]
+    },
+    {
+      "name": "14July_2009_Tuesday_tagesschau-2435",
+      "gloss": "SAMSTAG WECHSELHAFT MEHR KUEHL",
+      "hard_community": 348,
+      "edge": 0.471,
+      "router": [
+        {
+          "community": 348,
+          "quality": 92.2
+        },
+        {
+          "community": 350,
+          "quality": 3.0
+        },
+        {
+          "community": 343,
+          "quality": 0.6
+        }
+      ]
+    },
+    {
+      "name": "13September_2010_Monday_tagesschau-4597",
+      "gloss": "MEHR NORDOST TEILWEISE HEFTIG REGEN MITTE REGION BISSCHEN REGEN SUEDWEST TROCKEN AUCH TEILWEISE FREUNDLICH",
+      "hard_community": 143,
+      "edge": null,
+      "router": [
+        {
+          "community": 353,
+          "quality": 42.2
+        },
+        {
+          "community": 362,
+          "quality": 7.8
+        },
+        {
+          "community": 278,
+          "quality": 7.0
+        }
+      ]
+    },
+    {
+      "name": "22July_2010_Thursday_tagesschau-8200",
+      "gloss": "WIND SCHWACH MAESSIG WEHEN WENN SCHAUER GEWITTER FRISCH MIT STURM",
+      "hard_community": 385,
+      "edge": 1.191,
+      "router": [
+        {
+          "community": 218,
+          "quality": 35.4
+        },
+        {
+          "community": 14,
+          "quality": 23.7
+        },
+        {
+          "community": 432,
+          "quality": 14.2
+        }
+      ]
+    },
+    {
+      "name": "29September_2010_Wednesday_tagesschau-1782",
+      "gloss": "JETZT WETTER VORAUSSAGE MORGEN DONNERSTAG DREISSIG SEPTEMBER",
+      "hard_community": 455,
+      "edge": 1.188,
+      "router": [
+        {
+          "community": 455,
+          "quality": 72.8
+        },
+        {
+          "community": 457,
+          "quality": 12.6
+        },
+        {
+          "community": 399,
+          "quality": 6.4
+        }
+      ]
+    },
+    {
+      "name": "11May_2010_Tuesday_tagesschau-1965",
+      "gloss": "SUED NACH MITTAG REGEN GEWITTER",
+      "hard_community": 357,
+      "edge": 0.856,
+      "router": [
+        {
+          "community": 361,
+          "quality": 29.9
+        },
+        {
+          "community": 386,
+          "quality": 26.6
+        },
+        {
+          "community": 357,
+          "quality": 6.1
+        }
+      ]
+    },
+    {
+      "name": "03July_2010_Saturday_tagesschau-4580",
+      "gloss": "SCHULD WAS HOCH TIEF WIND KOMMEN SCHOTTLAND KOMMEN",
+      "hard_community": 314,
+      "edge": 0.744,
+      "router": [
+        {
+          "community": 2,
+          "quality": 30.9
+        },
+        {
+          "community": 325,
+          "quality": 14.4
+        },
+        {
+          "community": 318,
+          "quality": 9.9
+        }
+      ]
+    },
+    {
+      "name": "24November_2009_Tuesday_tagesschau-5693",
+      "gloss": "FREITAG SAMSTAG WECHSELHAFT AUCH WIND KOENNEN",
+      "hard_community": 396,
+      "edge": 1.106,
+      "router": [
+        {
+          "community": 396,
+          "quality": 25.3
+        },
+        {
+          "community": 69,
+          "quality": 16.3
+        },
+        {
+          "community": 397,
+          "quality": 4.9
+        }
+      ]
+    },
+    {
+      "name": "21August_2011_Sunday_tagesschau-273",
+      "gloss": "MITTWOCH IX MEHR GEWITTER GEFAHR REGEN STURM KOENNEN",
+      "hard_community": 326,
+      "edge": 0.63,
+      "router": [
+        {
+          "community": 326,
+          "quality": 51.1
+        },
+        {
+          "community": 180,
+          "quality": 9.3
+        },
+        {
+          "community": 394,
+          "quality": 4.3
+        }
+      ]
+    },
+    {
+      "name": "31January_2010_Sunday_tagesschau-1329",
+      "gloss": "TAG MORGEN SCHNEE SCHNEIEN NORDWEST AUCH GEWITTER SCHNEE REGEN GRAUPEL SPAETER NORDWEST KLAR",
+      "hard_community": 438,
+      "edge": 0.937,
+      "router": [
+        {
+          "community": 276,
+          "quality": 21.0
+        },
+        {
+          "community": 351,
+          "quality": 5.7
+        },
+        {
+          "community": 150,
+          "quality": 4.9
+        }
+      ]
+    },
+    {
+      "name": "22May_2010_Saturday_tagesschau-2730",
+      "gloss": "JETZT WETTER MORGEN SONNTAG DREI ZWANZIG MAI",
+      "hard_community": 454,
+      "edge": 2.027,
+      "router": [
+        {
+          "community": 13,
+          "quality": 23.5
+        },
+        {
+          "community": 458,
+          "quality": 9.9
+        },
+        {
+          "community": 405,
+          "quality": 8.6
+        }
+      ]
+    },
+    {
+      "name": "03July_2009_Friday_tagesschau-2011",
+      "gloss": "GERADE AUCH STURM MOEGLICH SOLL",
+      "hard_community": 424,
+      "edge": 0.683,
+      "router": [
+        {
+          "community": 424,
+          "quality": 75.4
+        },
+        {
+          "community": 385,
+          "quality": 10.9
+        },
+        {
+          "community": 384,
+          "quality": 3.6
+        }
+      ]
+    },
+    {
+      "name": "13October_2009_Tuesday_tagesschau-1649",
+      "gloss": "HEUTE NACHT SUEDOST REGEN SCHNEE",
+      "hard_community": 273,
+      "edge": 0.584,
+      "router": [
+        {
+          "community": 273,
+          "quality": 20.8
+        },
+        {
+          "community": 9,
+          "quality": 13.9
+        },
+        {
+          "community": 439,
+          "quality": 10.0
+        }
+      ]
+    },
+    {
+      "name": "01November_2010_Monday_heute-1715",
+      "gloss": "NEUN MAXIMAL MORGEN OST IX WEST NOCHEINMAL VIERZEHN GRAD MAXIMAL SCHLUSS",
+      "hard_community": 297,
+      "edge": 0.6,
+      "router": [
+        {
+          "community": 297,
+          "quality": 91.4
+        },
+        {
+          "community": 263,
+          "quality": 2.3
+        },
+        {
+          "community": 305,
+          "quality": 1.7
+        }
+      ]
+    },
+    {
+      "name": "17February_2010_Wednesday_heute-1494",
+      "gloss": "ABEND MACHEN GUT MITTEILEN",
+      "hard_community": 21,
+      "edge": 0.876,
+      "router": [
+        {
+          "community": 21,
+          "quality": 26.2
+        },
+        {
+          "community": 37,
+          "quality": 15.5
+        },
+        {
+          "community": 19,
+          "quality": 13.7
+        }
+      ]
+    },
+    {
+      "name": "22June_2011_Wednesday_heute-4379",
+      "gloss": "HEUTE MITTAG ANFANG STARK GEWITTER NACH WIRBELSTURM DABEI DOCH SEHEN",
+      "hard_community": 348,
+      "edge": 1.201,
+      "router": [
+        {
+          "community": 380,
+          "quality": 19.9
+        },
+        {
+          "community": 347,
+          "quality": 12.9
+        },
+        {
+          "community": 456,
+          "quality": 10.5
+        }
+      ]
+    },
+    {
+      "name": "07May_2010_Friday_tagesschau-3602",
+      "gloss": "JETZT WETTER MORGEN SAMSTAG ACHTE MAI WIE-AUSSEHEN",
+      "hard_community": 399,
+      "edge": 0.351,
+      "router": [
+        {
+          "community": 399,
+          "quality": 53.6
+        },
+        {
+          "community": 403,
+          "quality": 31.4
+        },
+        {
+          "community": 457,
+          "quality": 5.9
+        }
+      ]
+    },
+    {
+      "name": "15February_2010_Monday_tagesschau-1847",
+      "gloss": "MITTWOCH WEST BISSCHEN SCHNEE TEILWEISE REGEN DANN BODEN GLATT",
+      "hard_community": 275,
+      "edge": 1.068,
+      "router": [
+        {
+          "community": 7,
+          "quality": 26.2
+        },
+        {
+          "community": 421,
+          "quality": 17.1
+        },
+        {
+          "community": 287,
+          "quality": 6.0
+        }
+      ]
+    },
+    {
+      "name": "12November_2009_Thursday_tagesschau-6774",
+      "gloss": "HEUTE NACHT FLUSS ACHT GRAD NULL VOR POMMERN",
+      "hard_community": 302,
+      "edge": 0.876,
+      "router": [
+        {
+          "community": 308,
+          "quality": 17.7
+        },
+        {
+          "community": 302,
+          "quality": 17.4
+        },
+        {
+          "community": 304,
+          "quality": 17.3
+        }
+      ]
+    },
+    {
+      "name": "25February_2010_Thursday_tagesschau-1755",
+      "gloss": "HEUTE NACHT SUED HEFTIG REGEN REGION REGEN",
+      "hard_community": 279,
+      "edge": 1.076,
+      "router": [
+        {
+          "community": 357,
+          "quality": 65.0
+        },
+        {
+          "community": 361,
+          "quality": 5.1
+        },
+        {
+          "community": 279,
+          "quality": 4.3
+        }
+      ]
+    },
+    {
+      "name": "12September_2009_Saturday_tagesschau-6598",
+      "gloss": "MONTAG WOLKE BISSCHEN SONNE TEIL GEWITTER",
+      "hard_community": 0,
+      "edge": 0.7,
+      "router": [
+        {
+          "community": 354,
+          "quality": 58.5
+        },
+        {
+          "community": 0,
+          "quality": 10.8
+        },
+        {
+          "community": 347,
+          "quality": 6.0
+        }
+      ]
+    },
+    {
+      "name": "22June_2011_Wednesday_heute-4385",
+      "gloss": "ABER MORGEN BISSCHEN SINKEN TEMPERATUR SIEBZEHN GRAD BERG VIER ZWANZIG L REGION BESONDERS ANGENEHM",
+      "hard_community": 299,
+      "edge": 1.08,
+      "router": [
+        {
+          "community": 305,
+          "quality": 19.3
+        },
+        {
+          "community": 299,
+          "quality": 7.3
+        },
+        {
+          "community": 296,
+          "quality": 7.3
+        }
+      ]
+    },
+    {
+      "name": "10February_2010_Wednesday_tagesschau-2517",
+      "gloss": "REGION MOEGLICH SCHNEE VORSICHT MOEGLICH GLATT",
+      "hard_community": 15,
+      "edge": 1.063,
+      "router": [
+        {
+          "community": 149,
+          "quality": 13.3
+        },
+        {
+          "community": 61,
+          "quality": 12.6
+        },
+        {
+          "community": 24,
+          "quality": 7.4
+        }
+      ]
+    },
+    {
+      "name": "31January_2011_Monday_heute-3042",
+      "gloss": "ABER MEHR WOLKE VON NORD WOLKE WECHSELHAFT WETTER WECHSELHAFT WIND LUFT MEHR MILD",
+      "hard_community": 345,
+      "edge": 1.045,
+      "router": [
+        {
+          "community": 351,
+          "quality": 47.2
+        },
+        {
+          "community": 441,
+          "quality": 21.6
+        },
+        {
+          "community": 101,
+          "quality": 4.6
+        }
+      ]
+    },
+    {
+      "name": "27August_2009_Thursday_tagesschau-3280",
+      "gloss": "MORGEN ACHTZEHN REGION KOENNEN BIS NEUN ZWANZIG GRAD",
+      "hard_community": 299,
+      "edge": 1.054,
+      "router": [
+        {
+          "community": 394,
+          "quality": 19.3
+        },
+        {
+          "community": 295,
+          "quality": 16.8
+        },
+        {
+          "community": 299,
+          "quality": 13.3
+        }
+      ]
+    },
+    {
+      "name": "08April_2010_Thursday_heute-4000",
+      "gloss": "HALLO GUT ABEND",
+      "hard_community": 21,
+      "edge": 0.836,
+      "router": [
+        {
+          "community": 130,
+          "quality": 11.8
+        },
+        {
+          "community": 217,
+          "quality": 11.4
+        },
+        {
+          "community": 255,
+          "quality": 10.4
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "name": "20November_2009_Friday_tagesschau-6571",
+      "gloss": "MORGEN ZEHN ZWISCHEN SIEBZEHN SUED MAXIMAL ACHTZEHN GRAD",
+      "hard_community": 297,
+      "edge": 0.797,
+      "router": [
+        {
+          "community": 300,
+          "quality": 54.1
+        },
+        {
+          "community": 297,
+          "quality": 23.9
+        },
+        {
+          "community": 263,
+          "quality": 5.7
+        }
+      ]
+    },
+    {
+      "name": "03November_2009_Tuesday_tagesschau-8141",
+      "gloss": "KUESTE ALPEN STURM WIND SONST WIND FRISCH WEHEN WENN REGEN KOENNEN STURM WEHEN",
+      "hard_community": 387,
+      "edge": 0.88,
+      "router": [
+        {
+          "community": 389,
+          "quality": 20.3
+        },
+        {
+          "community": 79,
+          "quality": 20.3
+        },
+        {
+          "community": 10,
+          "quality": 12.4
+        }
+      ]
+    },
+    {
+      "name": "04July_2011_Monday_heute-6443",
+      "gloss": "JETZT SCHON VORAUS SEHEN KOENNEN MOEGLICH",
+      "hard_community": 3,
+      "edge": 0.852,
+      "router": [
+        {
+          "community": 25,
+          "quality": 11.3
+        },
+        {
+          "community": 21,
+          "quality": 10.0
+        },
+        {
+          "community": 163,
+          "quality": 8.0
+        }
+      ]
+    },
+    {
+      "name": "28January_2013_Monday_heute-7992",
+      "gloss": "ABEND poss-EUCH",
+      "hard_community": 19,
+      "edge": 1.963,
+      "router": [
+        {
+          "community": 27,
+          "quality": 57.1
+        },
+        {
+          "community": 20,
+          "quality": 16.8
+        },
+        {
+          "community": 18,
+          "quality": 5.0
+        }
+      ]
+    },
+    {
+      "name": "05April_2011_Tuesday_heute-5118",
+      "gloss": "VORHER WOCHENENDE MILD OST REGION NATUR SPRIESSEN AUFBLUEHEN SEHEN ODER IX JETZT ROSE",
+      "hard_community": 349,
+      "edge": 1.887,
+      "router": [
+        {
+          "community": 359,
+          "quality": 43.1
+        },
+        {
+          "community": 278,
+          "quality": 25.8
+        },
+        {
+          "community": 0,
+          "quality": 3.3
+        }
+      ]
+    },
+    {
+      "name": "04March_2011_Friday_tagesschau-2834",
+      "gloss": "SKANDINAVIEN IX TIEF IX KOMMEN KUEHL WOLKE AUCH REGEN SCHNEE SCHNEIEN",
+      "hard_community": 313,
+      "edge": 0.802,
+      "router": [
+        {
+          "community": 168,
+          "quality": 39.9
+        },
+        {
+          "community": 313,
+          "quality": 33.8
+        },
+        {
+          "community": 321,
+          "quality": 10.9
+        }
+      ]
+    },
+    {
+      "name": "02June_2010_Wednesday_heute-6790",
+      "gloss": "MORGEN WEITER SUEDOST REGEN REGION BIS SCHWARZ WALD REGEN",
+      "hard_community": 281,
+      "edge": 0.876,
+      "router": [
+        {
+          "community": 45,
+          "quality": 30.4
+        },
+        {
+          "community": 273,
+          "quality": 12.1
+        },
+        {
+          "community": 290,
+          "quality": 11.4
+        }
+      ]
+    },
+    {
+      "name": "05December_2011_Monday_heute-7429",
+      "gloss": "DIESE NACHT NOCHEINMAL SCHNEE REGEN KOMMEN",
+      "hard_community": 317,
+      "edge": 0.619,
+      "router": [
+        {
+          "community": 322,
+          "quality": 20.7
+        },
+        {
+          "community": 320,
+          "quality": 20.3
+        },
+        {
+          "community": 317,
+          "quality": 8.9
+        }
+      ]
+    },
+    {
+      "name": "30September_2009_Wednesday_tagesschau-1780",
+      "gloss": "SONNTAG SUED REGION GUT REGION UEBERWIEGEND WOLKE",
+      "hard_community": 363,
+      "edge": 0.873,
+      "router": [
+        {
+          "community": 363,
+          "quality": 19.6
+        },
+        {
+          "community": 278,
+          "quality": 8.0
+        },
+        {
+          "community": 368,
+          "quality": 7.6
+        }
+      ]
+    },
+    {
+      "name": "10May_2010_Monday_tagesschau-6859",
+      "gloss": "TAG BERG SIEBEN LANG REGEN SUEDOST BIS ZWEI ZWANZIG GRAD",
+      "hard_community": 9,
+      "edge": 1.14,
+      "router": [
+        {
+          "community": 300,
+          "quality": 48.6
+        },
+        {
+          "community": 452,
+          "quality": 16.2
+        },
+        {
+          "community": 294,
+          "quality": 12.7
+        }
+      ]
+    },
+    {
+      "name": "25January_2011_Tuesday_tagesschau-2985",
+      "gloss": "DANN RUHIG WETTER ABER SELBE WAS TEMPERATUR SINKEN",
+      "hard_community": 375,
+      "edge": 1.426,
+      "router": [
+        {
+          "community": 309,
+          "quality": 11.5
+        },
+        {
+          "community": 305,
+          "quality": 10.4
+        },
+        {
+          "community": 299,
+          "quality": 9.4
+        }
+      ]
+    },
+    {
+      "name": "10March_2011_Thursday_heute-55",
+      "gloss": "IX SONNE DABEI VOR MITTAG BISSCHEN REGEN DANN SONNE MEISTENS WIND",
+      "hard_community": 328,
+      "edge": 1.061,
+      "router": [
+        {
+          "community": 333,
+          "quality": 25.8
+        },
+        {
+          "community": 327,
+          "quality": 23.3
+        },
+        {
+          "community": 141,
+          "quality": 8.2
+        }
+      ]
+    },
+    {
+      "name": "29May_2010_Saturday_tagesschau-8421",
+      "gloss": "MITTWOCH NORDOST REGEN SUED KOENNEN FREUNDLICH",
+      "hard_community": 7,
+      "edge": 0.448,
+      "router": [
+        {
+          "community": 7,
+          "quality": 55.2
+        },
+        {
+          "community": 390,
+          "quality": 26.5
+        },
+        {
+          "community": 393,
+          "quality": 3.5
+        }
+      ]
+    },
+    {
+      "name": "13December_2009_Sunday_tagesschau-6821",
+      "gloss": "DONNERSTAG AUCH WOLKE UNTERSCHIED BEWOELKT",
+      "hard_community": 347,
+      "edge": 1.367,
+      "router": [
+        {
+          "community": 330,
+          "quality": 38.9
+        },
+        {
+          "community": 335,
+          "quality": 6.8
+        },
+        {
+          "community": 329,
+          "quality": 6.5
+        }
+      ]
+    },
+    {
+      "name": "29August_2009_Saturday_tagesschau-5026",
+      "gloss": "SUED NACHT GRAD DREI GRAD NORD MAXIMAL DREIZEHN",
+      "hard_community": 1,
+      "edge": 1.212,
+      "router": [
+        {
+          "community": 293,
+          "quality": 41.7
+        },
+        {
+          "community": 300,
+          "quality": 19.9
+        },
+        {
+          "community": 307,
+          "quality": 6.8
+        }
+      ]
+    },
+    {
+      "name": "30October_2009_Friday_tagesschau-2281",
+      "gloss": "MANCHMAL SONNE",
+      "hard_community": 447,
+      "edge": 0.683,
+      "router": [
+        {
+          "community": 449,
+          "quality": 29.0
+        },
+        {
+          "community": 447,
+          "quality": 23.6
+        },
+        {
+          "community": 243,
+          "quality": 11.8
+        }
+      ]
+    },
+    {
+      "name": "22February_2011_Tuesday_tagesschau-8405",
+      "gloss": "IX OST REGION WEHEN IX NORD FRISCH",
+      "hard_community": 335,
+      "edge": 1.096,
+      "router": [
+        {
+          "community": 327,
+          "quality": 35.5
+        },
+        {
+          "community": 126,
+          "quality": 11.9
+        },
+        {
+          "community": 298,
+          "quality": 11.9
+        }
+      ]
+    },
+    {
+      "name": "28October_2010_Thursday_tagesschau-5930",
+      "gloss": "SAMSTAG REGION WOLKE KOMMEN REGEN BISSCHEN",
+      "hard_community": 322,
+      "edge": 0.863,
+      "router": [
+        {
+          "community": 291,
+          "quality": 27.3
+        },
+        {
+          "community": 274,
+          "quality": 19.0
+        },
+        {
+          "community": 86,
+          "quality": 11.0
+        }
+      ]
+    },
+    {
+      "name": "29April_2010_Thursday_heute-8616",
+      "gloss": "HEUTE NACHT WARM ABER AUCH NASS REGEN KOMMEN GEWITTER KOMMEN DEUTSCH LAND KOMMEN",
+      "hard_community": 315,
+      "edge": 0.594,
+      "router": [
+        {
+          "community": 311,
+          "quality": 77.6
+        },
+        {
+          "community": 315,
+          "quality": 7.7
+        },
+        {
+          "community": 323,
+          "quality": 3.1
+        }
+      ]
+    },
+    {
+      "name": "12August_2009_Wednesday_tagesschau-1802",
+      "gloss": "SUEDWEST VIEL REGEN BADEN IX SUEDOST AUCH UEBERWIEGEND GEWITTER",
+      "hard_community": 341,
+      "edge": 1.56,
+      "router": [
+        {
+          "community": 386,
+          "quality": 86.0
+        },
+        {
+          "community": 273,
+          "quality": 6.7
+        },
+        {
+          "community": 340,
+          "quality": 1.6
+        }
+      ]
+    },
+    {
+      "name": "18February_2010_Thursday_tagesschau-4527",
+      "gloss": "SCHWACH MAESSIG WEHEN WIND IX WEHEN AUCH STURM",
+      "hard_community": 432,
+      "edge": 0.783,
+      "router": [
+        {
+          "community": 432,
+          "quality": 43.4
+        },
+        {
+          "community": 433,
+          "quality": 19.2
+        },
+        {
+          "community": 436,
+          "quality": 15.8
+        }
+      ]
+    },
+    {
+      "name": "03December_2011_Saturday_tagesschau-8670",
+      "gloss": "JETZT WETTER WIE-AUSSEHEN SONNTAG VIERTE DEZEMBER",
+      "hard_community": 408,
+      "edge": 2.607,
+      "router": [
+        {
+          "community": 402,
+          "quality": 50.1
+        },
+        {
+          "community": 408,
+          "quality": 17.6
+        },
+        {
+          "community": 8,
+          "quality": 6.1
+        }
+      ]
+    },
+    {
+      "name": "07January_2010_Thursday_tagesschau-2305",
+      "gloss": "MONTAG BISSCHEN SCHNEE",
+      "hard_community": 274,
+      "edge": 0.563,
+      "router": [
+        {
+          "community": 274,
+          "quality": 50.8
+        },
+        {
+          "community": 426,
+          "quality": 8.7
+        },
+        {
+          "community": 16,
+          "quality": 7.5
+        }
+      ]
+    },
+    {
+      "name": "09December_2011_Friday_tagesschau-8437",
+      "gloss": "TIEF STURM KOMMEN JETZT KOMMEN FINNLAND",
+      "hard_community": 2,
+      "edge": 0.621,
+      "router": [
+        {
+          "community": 2,
+          "quality": 69.1
+        },
+        {
+          "community": 238,
+          "quality": 5.4
+        },
+        {
+          "community": 140,
+          "quality": 3.9
+        }
+      ]
+    },
+    {
+      "name": "14July_2011_Thursday_heute-5860",
+      "gloss": "TEIL KOENNEN REGEN KOENNEN REGION BERG REGION NUR SCHAUER",
+      "hard_community": 391,
+      "edge": 1.389,
+      "router": [
+        {
+          "community": 386,
+          "quality": 53.4
+        },
+        {
+          "community": 391,
+          "quality": 10.6
+        },
+        {
+          "community": 361,
+          "quality": 5.9
+        }
+      ]
+    },
+    {
+      "name": "14July_2009_Tuesday_tagesschau-2435",
+      "gloss": "SAMSTAG WECHSELHAFT MEHR KUEHL",
+      "hard_community": 348,
+      "edge": 0.471,
+      "router": [
+        {
+          "community": 348,
+          "quality": 93.8
+        },
+        {
+          "community": 350,
+          "quality": 2.3
+        },
+        {
+          "community": 345,
+          "quality": 0.5
+        }
+      ]
+    },
+    {
+      "name": "13September_2010_Monday_tagesschau-4597",
+      "gloss": "MEHR NORDOST TEILWEISE HEFTIG REGEN MITTE REGION BISSCHEN REGEN SUEDWEST TROCKEN AUCH TEILWEISE FREUNDLICH",
+      "hard_community": 143,
+      "edge": null,
+      "router": [
+        {
+          "community": 353,
+          "quality": 47.9
+        },
+        {
+          "community": 362,
+          "quality": 6.4
+        },
+        {
+          "community": 298,
+          "quality": 5.0
+        }
+      ]
+    },
+    {
+      "name": "22July_2010_Thursday_tagesschau-8200",
+      "gloss": "WIND SCHWACH MAESSIG WEHEN WENN SCHAUER GEWITTER FRISCH MIT STURM",
+      "hard_community": 385,
+      "edge": 1.191,
+      "router": [
+        {
+          "community": 14,
+          "quality": 29.9
+        },
+        {
+          "community": 432,
+          "quality": 21.4
+        },
+        {
+          "community": 218,
+          "quality": 20.1
+        }
+      ]
+    },
+    {
+      "name": "29September_2010_Wednesday_tagesschau-1782",
+      "gloss": "JETZT WETTER VORAUSSAGE MORGEN DONNERSTAG DREISSIG SEPTEMBER",
+      "hard_community": 455,
+      "edge": 1.188,
+      "router": [
+        {
+          "community": 455,
+          "quality": 73.9
+        },
+        {
+          "community": 457,
+          "quality": 11.5
+        },
+        {
+          "community": 399,
+          "quality": 5.7
+        }
+      ]
+    },
+    {
+      "name": "11May_2010_Tuesday_tagesschau-1965",
+      "gloss": "SUED NACH MITTAG REGEN GEWITTER",
+      "hard_community": 357,
+      "edge": 0.856,
+      "router": [
+        {
+          "community": 361,
+          "quality": 34.2
+        },
+        {
+          "community": 386,
+          "quality": 21.7
+        },
+        {
+          "community": 5,
+          "quality": 4.0
+        }
+      ]
+    },
+    {
+      "name": "03July_2010_Saturday_tagesschau-4580",
+      "gloss": "SCHULD WAS HOCH TIEF WIND KOMMEN SCHOTTLAND KOMMEN",
+      "hard_community": 314,
+      "edge": 0.744,
+      "router": [
+        {
+          "community": 2,
+          "quality": 49.0
+        },
+        {
+          "community": 318,
+          "quality": 14.4
+        },
+        {
+          "community": 325,
+          "quality": 12.2
+        }
+      ]
+    },
+    {
+      "name": "24November_2009_Tuesday_tagesschau-5693",
+      "gloss": "FREITAG SAMSTAG WECHSELHAFT AUCH WIND KOENNEN",
+      "hard_community": 396,
+      "edge": 1.106,
+      "router": [
+        {
+          "community": 69,
+          "quality": 23.8
+        },
+        {
+          "community": 352,
+          "quality": 17.3
+        },
+        {
+          "community": 343,
+          "quality": 14.7
+        }
+      ]
+    },
+    {
+      "name": "21August_2011_Sunday_tagesschau-273",
+      "gloss": "MITTWOCH IX MEHR GEWITTER GEFAHR REGEN STURM KOENNEN",
+      "hard_community": 326,
+      "edge": 0.63,
+      "router": [
+        {
+          "community": 326,
+          "quality": 37.2
+        },
+        {
+          "community": 180,
+          "quality": 9.7
+        },
+        {
+          "community": 7,
+          "quality": 6.7
+        }
+      ]
+    },
+    {
+      "name": "31January_2010_Sunday_tagesschau-1329",
+      "gloss": "TAG MORGEN SCHNEE SCHNEIEN NORDWEST AUCH GEWITTER SCHNEE REGEN GRAUPEL SPAETER NORDWEST KLAR",
+      "hard_community": 438,
+      "edge": 0.937,
+      "router": [
+        {
+          "community": 276,
+          "quality": 20.1
+        },
+        {
+          "community": 150,
+          "quality": 8.7
+        },
+        {
+          "community": 351,
+          "quality": 6.5
+        }
+      ]
+    },
+    {
+      "name": "22May_2010_Saturday_tagesschau-2730",
+      "gloss": "JETZT WETTER MORGEN SONNTAG DREI ZWANZIG MAI",
+      "hard_community": 454,
+      "edge": 2.027,
+      "router": [
+        {
+          "community": 13,
+          "quality": 19.5
+        },
+        {
+          "community": 454,
+          "quality": 14.0
+        },
+        {
+          "community": 402,
+          "quality": 9.2
+        }
+      ]
+    },
+    {
+      "name": "03July_2009_Friday_tagesschau-2011",
+      "gloss": "GERADE AUCH STURM MOEGLICH SOLL",
+      "hard_community": 424,
+      "edge": 0.683,
+      "router": [
+        {
+          "community": 424,
+          "quality": 73.1
+        },
+        {
+          "community": 385,
+          "quality": 14.1
+        },
+        {
+          "community": 11,
+          "quality": 2.0
+        }
+      ]
+    },
+    {
+      "name": "13October_2009_Tuesday_tagesschau-1649",
+      "gloss": "HEUTE NACHT SUEDOST REGEN SCHNEE",
+      "hard_community": 273,
+      "edge": 0.584,
+      "router": [
+        {
+          "community": 9,
+          "quality": 23.0
+        },
+        {
+          "community": 273,
+          "quality": 15.3
+        },
+        {
+          "community": 386,
+          "quality": 13.0
+        }
+      ]
+    },
+    {
+      "name": "01November_2010_Monday_heute-1715",
+      "gloss": "NEUN MAXIMAL MORGEN OST IX WEST NOCHEINMAL VIERZEHN GRAD MAXIMAL SCHLUSS",
+      "hard_community": 297,
+      "edge": 0.6,
+      "router": [
+        {
+          "community": 297,
+          "quality": 91.8
+        },
+        {
+          "community": 263,
+          "quality": 3.2
+        },
+        {
+          "community": 116,
+          "quality": 1.0
+        }
+      ]
+    },
+    {
+      "name": "17February_2010_Wednesday_heute-1494",
+      "gloss": "ABEND MACHEN GUT MITTEILEN",
+      "hard_community": 21,
+      "edge": 0.876,
+      "router": [
+        {
+          "community": 21,
+          "quality": 20.9
+        },
+        {
+          "community": 19,
+          "quality": 17.4
+        },
+        {
+          "community": 37,
+          "quality": 15.3
+        }
+      ]
+    },
+    {
+      "name": "22June_2011_Wednesday_heute-4379",
+      "gloss": "HEUTE MITTAG ANFANG STARK GEWITTER NACH WIRBELSTURM DABEI DOCH SEHEN",
+      "hard_community": 348,
+      "edge": 1.201,
+      "router": [
+        {
+          "community": 347,
+          "quality": 21.0
+        },
+        {
+          "community": 380,
+          "quality": 10.5
+        },
+        {
+          "community": 344,
+          "quality": 10.2
+        }
+      ]
+    },
+    {
+      "name": "07May_2010_Friday_tagesschau-3602",
+      "gloss": "JETZT WETTER MORGEN SAMSTAG ACHTE MAI WIE-AUSSEHEN",
+      "hard_community": 399,
+      "edge": 0.351,
+      "router": [
+        {
+          "community": 403,
+          "quality": 44.9
+        },
+        {
+          "community": 399,
+          "quality": 44.8
+        },
+        {
+          "community": 457,
+          "quality": 4.1
+        }
+      ]
+    },
+    {
+      "name": "15February_2010_Monday_tagesschau-1847",
+      "gloss": "MITTWOCH WEST BISSCHEN SCHNEE TEILWEISE REGEN DANN BODEN GLATT",
+      "hard_community": 275,
+      "edge": 1.068,
+      "router": [
+        {
+          "community": 7,
+          "quality": 39.5
+        },
+        {
+          "community": 421,
+          "quality": 11.8
+        },
+        {
+          "community": 287,
+          "quality": 5.7
+        }
+      ]
+    },
+    {
+      "name": "12November_2009_Thursday_tagesschau-6774",
+      "gloss": "HEUTE NACHT FLUSS ACHT GRAD NULL VOR POMMERN",
+      "hard_community": 302,
+      "edge": 0.876,
+      "router": [
+        {
+          "community": 302,
+          "quality": 18.8
+        },
+        {
+          "community": 301,
+          "quality": 17.3
+        },
+        {
+          "community": 304,
+          "quality": 17.0
+        }
+      ]
+    },
+    {
+      "name": "25February_2010_Thursday_tagesschau-1755",
+      "gloss": "HEUTE NACHT SUED HEFTIG REGEN REGION REGEN",
+      "hard_community": 279,
+      "edge": 1.076,
+      "router": [
+        {
+          "community": 357,
+          "quality": 76.1
+        },
+        {
+          "community": 361,
+          "quality": 4.8
+        },
+        {
+          "community": 365,
+          "quality": 2.7
+        }
+      ]
+    },
+    {
+      "name": "12September_2009_Saturday_tagesschau-6598",
+      "gloss": "MONTAG WOLKE BISSCHEN SONNE TEIL GEWITTER",
+      "hard_community": 0,
+      "edge": 0.7,
+      "router": [
+        {
+          "community": 354,
+          "quality": 56.4
+        },
+        {
+          "community": 0,
+          "quality": 26.4
+        },
+        {
+          "community": 62,
+          "quality": 3.6
+        }
+      ]
+    },
+    {
+      "name": "22June_2011_Wednesday_heute-4385",
+      "gloss": "ABER MORGEN BISSCHEN SINKEN TEMPERATUR SIEBZEHN GRAD BERG VIER ZWANZIG L REGION BESONDERS ANGENEHM",
+      "hard_community": 299,
+      "edge": 1.08,
+      "router": [
+        {
+          "community": 305,
+          "quality": 24.5
+        },
+        {
+          "community": 299,
+          "quality": 9.2
+        },
+        {
+          "community": 1,
+          "quality": 8.4
+        }
+      ]
+    },
+    {
+      "name": "10February_2010_Wednesday_tagesschau-2517",
+      "gloss": "REGION MOEGLICH SCHNEE VORSICHT MOEGLICH GLATT",
+      "hard_community": 15,
+      "edge": 1.063,
+      "router": [
+        {
+          "community": 381,
+          "quality": 9.6
+        },
+        {
+          "community": 443,
+          "quality": 7.9
+        },
+        {
+          "community": 345,
+          "quality": 5.8
+        }
+      ]
+    },
+    {
+      "name": "31January_2011_Monday_heute-3042",
+      "gloss": "ABER MEHR WOLKE VON NORD WOLKE WECHSELHAFT WETTER WECHSELHAFT WIND LUFT MEHR MILD",
+      "hard_community": 345,
+      "edge": 1.045,
+      "router": [
+        {
+          "community": 351,
+          "quality": 39.0
+        },
+        {
+          "community": 441,
+          "quality": 11.1
+        },
+        {
+          "community": 282,
+          "quality": 9.0
+        }
+      ]
+    },
+    {
+      "name": "27August_2009_Thursday_tagesschau-3280",
+      "gloss": "MORGEN ACHTZEHN REGION KOENNEN BIS NEUN ZWANZIG GRAD",
+      "hard_community": 299,
+      "edge": 1.054,
+      "router": [
+        {
+          "community": 299,
+          "quality": 21.1
+        },
+        {
+          "community": 295,
+          "quality": 19.2
+        },
+        {
+          "community": 40,
+          "quality": 12.5
+        }
+      ]
+    },
+    {
+      "name": "08April_2010_Thursday_heute-4000",
+      "gloss": "HALLO GUT ABEND",
+      "hard_community": 21,
+      "edge": 0.836,
+      "router": [
+        {
+          "community": 20,
+          "quality": 21.8
+        },
+        {
+          "community": 207,
+          "quality": 13.2
+        },
+        {
+          "community": 18,
+          "quality": 9.2
+        }
+      ]
+    }
+  ]
+}

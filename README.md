@@ -84,7 +84,8 @@ python run_pipeline.py --only train --resume --epochs 30
 |------|------|------|
 | 1 | `step1_build_slot_knn.py` | gloss 填槽 → 句间 Jaccard 距 → sentence KNN |
 | 2 | `step2_build_communities.py` | 互惠图 Louvain L1/L2 社区 |
-| 3 | `step3_train_5way.py` | KP→FrameTokenPool（解冻头）→流编码；每次 **1锚+1正+3负**；可 resume |
+| 3 | `step3_train_5way.py` | KP→FrameTokenPool（解冻头）→流编码；一组是 1 个锚、1 个正样本和 `N_NEG` 个负样本；可 resume |
+| 3 里的质量项 | `community_quality.py` | 和对比损失一起训练：每步 50 条流的社区质量 KL，每个 epoch 重画社区圆 |
 
 训练日志里的 `gap` / `R@8` / `comm f/s` 含义与主工程一致。
 
@@ -101,6 +102,18 @@ python run_pipeline.py --only train --resume --epochs 30
 - Step1 句对距离是 O(N²)，句数 ~7k 时可能要一段时间。  
 - 本包**不重训** bottom MoE；只解冻 `FrameTokenPool` 头 + 流 Transformer。  
 - 勿把 `videos/` 空目录当真数据；请指向同事自己的 KP 目录。
+
+## 社区质量（和训练同步）
+
+硬标签只说“这句属于哪个社区”。质量再看它站在圆心还是边上。`python run_pipeline.py` 跑到第 3 步时就会带上这个损失，不用再单独跑。
+
+每个 epoch 用当前流向量给社区画圆。路由分数是两项相加：流向量离这个社区圆心有多近，加上这句话的词槽近邻投给这个社区的票。近邻距离越近，票越大。词槽距离来自第 1 步，训练过程中不变。每句留下分数最高的 3 个社区作为软标签。每个训练步从刚编码的流向量里取 50 条，KL 和原来的对比损失加在一起，一次更新流编码器。下一轮重画圆心，样本项仍用原来的词槽距离。
+
+算法写在 `community_quality.py`。训练循环里的接入点在 `step3_train_5way.py`，日志里多了 `kl`、`holdKL` 和流向量 `R@3`。关掉它：
+
+```bash
+python step3_train_5way.py --epochs 60 --gpus 0,1,2,3 --no-quality-kl
+```
 
 ## 上传到 Git
 
