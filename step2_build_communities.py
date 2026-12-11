@@ -1,14 +1,14 @@
 """Step2: sentence slot KNN → Louvain L1 → L2 (split large communities)."""
 from __future__ import annotations
 
+import argparse
 import json
 from collections import Counter
 
 import networkx as nx
 import numpy as np
 
-from pkg_paths import KNNDIR, ensure_dirs
-from train_stream_word_ar import load_gloss
+from pkg_paths import ensure_dirs, slot_run_paths
 
 EPS = 0.05
 L2_MIN = 80  # split L1 communities larger than this
@@ -40,14 +40,27 @@ def build_mutual_graph(knn_idx, knn_dist):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument(
+        "--text-source",
+        choices=["orth", "translation"],
+        default="orth",
+        help="和 step1 用同一个来源。translation 不读 orth。",
+    )
+    args = ap.parse_args()
     ensure_dirs()
-    knn = np.load(KNNDIR / "sentence_slot_knn.npz", allow_pickle=True)
+    paths = slot_run_paths(args.text_source)
+    if not paths["knn"].exists():
+        raise SystemExit(
+            f"找不到 {paths['knn']}。请先运行 "
+            f"python step1_build_slot_knn.py --text-source {args.text_source}"
+        )
+    knn = np.load(paths["knn"], allow_pickle=True)
     knn_idx = knn["knn_idx"]
     knn_dist = np.where(np.isfinite(knn["knn_dist"]), knn["knn_dist"], 1.0)
     names = [str(x) for x in knn["names"]]
-    gloss = load_gloss()
     n = len(names)
-    print(f"load knn n={n}", flush=True)
+    print(f"load knn n={n} source={args.text_source}", flush=True)
 
     G = build_mutual_graph(knn_idx, knn_dist)
     print(f"mutual graph nodes={G.number_of_nodes()} edges={G.number_of_edges()}", flush=True)
@@ -79,13 +92,13 @@ def main():
             l2_offset += 1
 
     np.savez_compressed(
-        KNNDIR / "sentence_slot_communities.npz",
+        paths["comm"],
         names=np.asarray(names, dtype=object),
         label_l1=label_l1,
         n_comm=len(communities),
     )
     np.savez_compressed(
-        KNNDIR / "sentence_slot_communities_l2.npz",
+        paths["comm_l2"],
         names=np.asarray(names, dtype=object),
         label_l1=label_l1,
         label_l2=label_l2,
@@ -93,6 +106,7 @@ def main():
     )
     sizes = Counter(int(x) for x in label_l1 if x >= 0)
     summary = {
+        "text_source": args.text_source,
         "n": n,
         "n_l1": len(communities),
         "n_l2_labels": int(len(set(int(x) for x in label_l2 if x >= 0))),
@@ -100,11 +114,11 @@ def main():
         "n_l1_split": n_split,
         "mutual_edges": G.number_of_edges(),
     }
-    (KNNDIR / "sentence_slot_communities_l2_summary.json").write_text(
+    paths["comm_summary"].write_text(
         json.dumps(summary, indent=2), encoding="utf-8"
     )
     print(json.dumps(summary, indent=2), flush=True)
-    print(f"→ {KNNDIR / 'sentence_slot_communities_l2.npz'}", flush=True)
+    print(f"→ {paths['comm_l2']}", flush=True)
 
 
 if __name__ == "__main__":

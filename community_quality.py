@@ -19,6 +19,8 @@
 """
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
 import torch
 import torch.nn as nn
@@ -72,9 +74,10 @@ class CommunityRouter(nn.Module):
         return score + self.lam * self.vote[index]
 
 
-def load_raw_l2(names: list[str]) -> np.ndarray:
+def load_raw_l2(names: list[str], comm_path=None) -> np.ndarray:
     """按句子名字取出 L2 社区硬标签，顺序和 names 对齐。"""
-    comm = np.load(KNNDIR / "sentence_slot_communities_l2.npz", allow_pickle=True)
+    path = Path(comm_path) if comm_path is not None else (KNNDIR / "sentence_slot_communities_l2.npz")
+    comm = np.load(path, allow_pickle=True)
     table = {str(n): int(y) for n, y in zip(comm["names"], comm["label_l2"])}
     missing = [n for n in names if n not in table]
     if missing:

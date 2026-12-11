@@ -1,0 +1,28 @@
+{
+  "text_source": "translation",
+  "n_sentences": 7072,
+  "k": 16,
+  "slots": [
+    "degree",
+    "direction",
+    "frame",
+    "number",
+    "place",
+    "time",
+    "verb",
+    "weather"
+  ],
+  "n_diff_hist": {
+    "0": 8757,
+    "1": 40024,
+    "2": 361047,
+    "3": 1579797,
+    "4": 4564469,
+    "5": 7396538,
+    "6": 7080802,
+    "7": 3341956,
+    "8": 629666
+  },
+  "mean_knn_dist": 0.553138256072998,
+  "out": "/data2/wsun/slot5_stream_20261126/out/slot_knn/sentence_slot_knn_translation.npz"
+}

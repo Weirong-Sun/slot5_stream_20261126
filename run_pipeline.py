@@ -43,6 +43,12 @@ def main():
         default="",
         help="训练用哪些 GPU，例如 0 或 0,1,2,3。多于一张时 step3 会自动多卡跑。",
     )
+    ap.add_argument(
+        "--text-source",
+        choices=["orth", "translation"],
+        default="orth",
+        help="默认 orth。translation 时建词槽和训练都只用译文，不读 orth。",
+    )
     args = ap.parse_args()
     ensure_dirs()
 
@@ -59,12 +65,24 @@ def main():
 
     here = Path(__file__).resolve().parent
     if args.only in ("all", "knn"):
-        cmd = [str(here / "step1_build_slot_knn.py"), "--k", str(args.k)]
+        cmd = [
+            str(here / "step1_build_slot_knn.py"),
+            "--k",
+            str(args.k),
+            "--text-source",
+            args.text_source,
+        ]
         if args.require_video:
             cmd.append("--require-video")
         run(cmd)
     if args.only in ("all", "comm"):
-        run([str(here / "step2_build_communities.py")])
+        run(
+            [
+                str(here / "step2_build_communities.py"),
+                "--text-source",
+                args.text_source,
+            ]
+        )
     if args.only in ("all", "train"):
         # 社区质量软标签在 step3 内部和对比损失一起训练，这里不用再单独跑第 4 步。
         print(
@@ -72,7 +90,13 @@ def main():
             "每个训练步取 50 条流，和对比损失一起更新。",
             flush=True,
         )
-        cmd = [str(here / "step3_train_5way.py"), "--epochs", str(args.epochs)]
+        cmd = [
+            str(here / "step3_train_5way.py"),
+            "--epochs",
+            str(args.epochs),
+            "--text-source",
+            args.text_source,
+        ]
         if args.resume:
             cmd.append("--resume")
         # [改动] 把选中的 GPU 编号传给训练脚本。

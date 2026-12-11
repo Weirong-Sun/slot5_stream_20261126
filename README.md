@@ -11,7 +11,15 @@
    `name` 必须与 gloss CSV 里的 `name` 对齐。
 
 2. **Gloss CSV**（默认用包内 `data/PHOENIX-2014-T.train.csv`）  
-   `|` 分隔，需有 `name`、`orth` 列。可用 `PHOENIX_CSV` 覆盖路径。
+   `|` 分隔，需有 `name`、`orth` 列。可用 `PHOENIX_CSV` 覆盖路径。  
+   默认训练用 `orth` 建词槽。换成只用译文时，先生成词表，再把同一参数传给三步：
+
+```bash
+python data/build_translation_slots.py
+python run_pipeline.py --text-source translation --epochs 60 --gpus 0,1,2,3
+```
+
+`--text-source orth` 是原来的做法。`--text-source translation` 建词槽和训练都不读 `orth`，近邻和权重写到带 `_translation` 的文件里，不会盖掉 orth 那一轮。
 
 3. **预训练帧编码器**（已打进 `ckpts/`）  
    - `moe_euclid_rank_neighbor_top2.pt`（bottom MoE，训练时冻结）  
@@ -95,6 +103,19 @@ python run_pipeline.py --only train --resume --epochs 30
 - `slot_knn/sentence_slot_communities_l2.npz`
 - `triplet_frame_pack_cache/`（帧特征缓存，可复用）
 - `triplet_frame_stream_slot_knn*.pt` / `.png` / `_summary.json`
+- `gfslt_stream_vectors.npz`（按视频名导出的流向量，给 GFSLT-VLP 用）
+
+生成这个向量文件（用上一轮 `triplet_frame_stream_slot_knn_last.pt`，视频名来自 `PHOENIX_VIDEO_DIR`）：
+
+```bash
+export PHOENIX_VIDEO_DIR=/data2/wsun/datasets/mediaPipe_phoenix_train/twoHands_videos
+python export_gfslt_stream.py
+python export_gfslt_stream.py --text-source translation
+```
+
+第二条读译文那一轮的 `triplet_frame_stream_slot_knn_translation_last.pt`，写出 `gfslt_stream_vectors_translation.npz`。字段和上面相同，并多一个 `text_source`。
+
+文件里 `names` 是 `{句子名}.npz` 的句子名，`gfslt_name` 是 GFSLT 标签里的完整名字（训练句为 `train/句子名`），`z_stream` 是 float32 `[N, 128]`。`valid` 为 False 的行没有可用关键点，向量是 0。
 
 ## 注意
 

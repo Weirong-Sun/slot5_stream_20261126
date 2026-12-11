@@ -8,6 +8,8 @@
   python step3_train_5way.py --epochs 60 --gpus 0
 多卡（一组 5/10 个视频仍在同一张卡上，卡与卡之间分不同的组）：
   python step3_train_5way.py --epochs 60 --gpus 0,1,2,3
+只用译文建的近邻和社区：
+  python step3_train_5way.py --text-source translation --epochs 60 --gpus 0
 """
 from __future__ import annotations
 
@@ -37,19 +39,21 @@ from pkg_paths import (
     BOTTOM_CKPT,
     CACHE_DIR,
     DEVICE,
-    KNNDIR,
-    OUT,
     POOL_CKPT,
     SEED,
     ensure_dirs,
+    slot_run_paths,
 )
 
-COMM = KNNDIR / "sentence_slot_communities_l2.npz"
-KNN = KNNDIR / "sentence_slot_knn.npz"
-CKPT = OUT / "triplet_frame_stream_slot_knn.pt"
-CKPT_LAST = OUT / "triplet_frame_stream_slot_knn_last.pt"
-SUMMARY = OUT / "triplet_frame_stream_slot_knn_summary.json"
-PNG = OUT / "triplet_frame_stream_slot_knn.png"
+# 默认是 orth。真正用哪一套，由 --text-source 在 main 里调用 slot_run_paths 决定。
+# translation 会换成带 _translation 的近邻、社区和权重，不会写进 orth 这套文件。
+PATHS = slot_run_paths("orth")
+COMM = PATHS["comm_l2"]
+KNN = PATHS["knn"]
+CKPT = PATHS["ckpt"]
+CKPT_LAST = PATHS["ckpt_last"]
+SUMMARY = PATHS["summary"]
+PNG = PATHS["png"]
 
 D_MODEL = 128
 N_LAYER = 2
@@ -395,6 +399,19 @@ def encode_all_streams(model, packs, device, rank=0, world=1):
     return out_f, out_s
 
 
+def use_text_source(source: str):
+    """按参数选出 orth 或 translation 的近邻、社区和权重路径。"""
+    global PATHS, COMM, KNN, CKPT, CKPT_LAST, SUMMARY, PNG
+    PATHS = slot_run_paths(source)
+    COMM = PATHS["comm_l2"]
+    KNN = PATHS["knn"]
+    CKPT = PATHS["ckpt"]
+    CKPT_LAST = PATHS["ckpt_last"]
+    SUMMARY = PATHS["summary"]
+    PNG = PATHS["png"]
+    return PATHS
+
+
 def parse_gpu_ids(text):
     # [改动] 命令行 --gpus 0,1,2,3 解析成编号列表。空字符串表示沿用原来的单卡设置。
     text = (text or "").strip()
@@ -484,12 +501,12 @@ def reduce_mean(values, device, world):
     return float(packed[0].item() / max(packed[1].item(), 1.0))
 
 
-def pack_meta(rng):
-    comm = np.load(COMM, allow_pickle=True)
+def pack_meta(rng, paths):
+    comm = np.load(paths["comm_l2"], allow_pickle=True)
     names_comm = [str(x) for x in comm["names"]]
     y1_all = comm["label_l2"].astype(np.int32)  # 改成L2社区
     #y1_all = comm["label_l1"].astype(np.int32)
-    knn = np.load(KNN, allow_pickle=True)
+    knn = np.load(paths["knn"], allow_pickle=True)
     knn_idx = knn["knn_idx"]
     knn_dist = np.where(
         np.isfinite(knn["knn_dist"]), knn["knn_dist"], 1.0
@@ -557,7 +574,7 @@ def save_bundle(path, model, opt, ep, hist, best, split, meta):
     )
 
 
-def plot_hist(hist, base_rec_s, base_comm_s, title):
+def plot_hist(hist, base_rec_s, base_comm_s, title, png_path):
     fig, axes = plt.subplots(1, 3, figsize=(13, 3.5), dpi=140)
     ep = [h["ep"] for h in hist]
     ax = axes[0]
@@ -582,7 +599,7 @@ def plot_hist(hist, base_rec_s, base_comm_s, title):
     ax.grid(True, alpha=0.3)
     fig.suptitle(title, fontsize=11)
     fig.tight_layout()
-    fig.savefig(PNG, bbox_inches="tight", facecolor="white")
+    fig.savefig(png_path, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 
@@ -604,7 +621,14 @@ def main():
         action="store_true",
         help="关掉社区质量软标签。默认和对比损失一起训练。",
     )
+    ap.add_argument(
+        "--text-source",
+        choices=["orth", "translation"],
+        default="orth",
+        help="orth：近邻和社区来自 gloss。translation：只用来自译文的近邻和社区，不读 orth。",
+    )
     args = ap.parse_args()
+    paths = use_text_source(args.text_source)
 
     # [改动] 多卡时本进程会被换成 torchrun，下面的训练在子进程里继续。
     gpu_ids = parse_gpu_ids(args.gpus)
@@ -617,13 +641,21 @@ def main():
             print(msg, flush=True)
 
     ensure_dirs()
+    if not paths["knn"].exists() or not paths["comm_l2"].exists():
+        raise SystemExit(
+            f"找不到 {paths['knn']} 或 {paths['comm_l2']}。"
+            f"请先用 --text-source {args.text_source} 跑完 step1 和 step2。"
+        )
+    say(
+        f"text_source={paths['source']}  knn={paths['knn']}  comm={paths['comm_l2']}"
+    )
     torch.manual_seed(SEED)
     if device.type == "cuda":
         torch.cuda.manual_seed_all(SEED)
     rng = np.random.default_rng(SEED)
 
     say("pack meta…")
-    names, keep_global, y1, knn_idx, knn_dist, map1 = pack_meta(rng)
+    names, keep_global, y1, knn_idx, knn_dist, map1 = pack_meta(rng, paths)
     say(
         f"candidates={len(names)} device={device} world={world} "
         f"gpus={args.gpus or DEVICE}"
@@ -658,7 +690,7 @@ def main():
     tables = build_neighbor_tables(keep_global, knn_idx, knn_dist)
 
     resume_path = Path(args.ckpt) if args.ckpt else (
-        CKPT_LAST if CKPT_LAST.exists() else CKPT
+        paths["ckpt_last"] if paths["ckpt_last"].exists() else paths["ckpt"]
     )
     bundle = None
     if args.resume:
@@ -733,7 +765,7 @@ def main():
     router, teacher = None, None
     raw_y = None
     if use_quality:
-        raw_y = load_raw_l2(names)
+        raw_y = load_raw_l2(names, paths["comm_l2"])
         router, teacher, qinfo = snapshot_teacher(
             zs0, raw_y, train_idx, device, keep_global, knn_idx, knn_dist
         )
@@ -770,6 +802,7 @@ def main():
         "combos_per": COMBOS_PER,
         "world_size": world,
         "gpus": args.gpus,
+        "text_source": args.text_source,
         "map1": {str(k): int(v) for k, v in map1.items()},
     }
 
@@ -900,7 +933,7 @@ def main():
 
         # [改动] 只有 0 号进程写权重，写完再等其他卡，避免下一个 epoch 的梯度同步对不上。
         if rank == 0:
-            save_bundle(CKPT_LAST, raw, opt, ep, hist, best, split, meta)
+            save_bundle(paths["ckpt_last"], raw, opt, ep, hist, best, split, meta)
             if best.get("state") is not None:
                 torch.save(
                     {
@@ -924,7 +957,7 @@ def main():
                             )
                         },
                     },
-                    CKPT,
+                    paths["ckpt"],
                 )
         if world > 1:
             dist.barrier()
@@ -949,12 +982,17 @@ def main():
             "hist": hist,
             "first_row": first,
         }
-        SUMMARY.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+        paths["summary"].write_text(json.dumps(summary, indent=2), encoding="utf-8")
         plot_hist(
             hist,
             base_rec_s,
             base_comm_s,
-            "5-way + community quality KL" if use_quality else "5-way multi-neg + NCE",
+            (
+                f"5-way + community quality KL ({paths['source']})"
+                if use_quality
+                else f"5-way multi-neg + NCE ({paths['source']})"
+            ),
+            paths["png"],
         )
         print(
             json.dumps(
@@ -976,9 +1014,9 @@ def main():
             ),
             flush=True,
         )
-        print(f"→ {PNG}", flush=True)
-        print(f"→ best {CKPT}", flush=True)
-        print(f"→ last {CKPT_LAST}  (use --resume)", flush=True)
+        print(f"→ {paths['png']}", flush=True)
+        print(f"→ best {paths['ckpt']}", flush=True)
+        print(f"→ last {paths['ckpt_last']}  (use --resume)", flush=True)
     if world > 1:
         dist.barrier()
         dist.destroy_process_group()
